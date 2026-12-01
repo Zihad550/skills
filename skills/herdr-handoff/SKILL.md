@@ -1,6 +1,6 @@
 ---
 name: herdr-handoff
-description: "Hand off to a new Claude Code session in a new Herdr tab, with a context file of what this session knows. Use when asked to hand off, start a new session with context, or open a new Claude session in a new tab. Usage: /herdr-handoff [task]."
+description: "Hand off to a new agent session (Claude Code, OpenCode, Codex or another Herdr agent) in a new Herdr tab, with a context file of what this session knows. Use when asked to hand off, start a new session with context, or open a new agent session in a new tab. Usage: /herdr-handoff [agent] [task]."
 ---
 
 # Herdr handoff
@@ -24,7 +24,7 @@ The file holds these sections:
 - **Context**: the issue or PR number and its title, the worktree path, the branch.
 - **Done so far**: what this session read or did, as facts with `file:line` references.
 - **Findings**: findings, decisions the user already made, and open questions with their current status.
-- **Task**: the skill's argument, or the current task when there is no argument.
+- **Task**: the skill's argument without the agent name, or the current task when there is none.
 - **Constraints**: edit files or implement only when the task asks for it. The repo's AGENTS.md rules still apply.
 
 Done when every line in the file traces to this session's work. Leave out a section or a field that this session does not know.
@@ -37,11 +37,13 @@ herdr tab create --workspace "$HERDR_WORKSPACE_ID" --cwd "$PWD" --no-focus
 
 Done when you hold the pane id from `.result.root_pane.pane_id` and the tab id from `.result.tab`.
 
-## 4. Start Claude
+## 4. Start the agent
 
 ```bash
-herdr agent start <name> --kind claude --pane <pane-id>
+herdr agent start <name> --kind <kind> --pane <pane-id>
 ```
+
+`<kind>` is the agent the user named, such as `claude`, `opencode` or `codex` (`herdr agent start --help` lists the rest). When the user named none, use the agent this session runs in. Decide that from what you are, not from environment variables: the shell can hold another agent's variables.
 
 Make the name from the issue, for example `issue-1017-explain`. It must match `[a-z][a-z0-9_-]{0,31}`. When the name clashes with a live agent, append `-2`.
 
