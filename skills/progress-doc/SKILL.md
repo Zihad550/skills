@@ -11,7 +11,7 @@ Bring one local Markdown document in sync with the current work. Create it when 
 
 1. **Resolve the target and path.** Take the issue or PR from the arguments, or infer it from the current conversation and branch. Use the primary issue the change resolves as `<target>`; link the other issues it addresses in the document. Use `pr-<n>` for a PR with no linked issue. For work with no issue or PR, use a short kebab-case branch or task name. Ask when the target remains ambiguous.
 
-   Write to `<root>/tmp/work-progress-<target>.md`, where `<root>` is the current project root or worktree. Create `tmp/` when missing. Keep the file local: when `git check-ignore -q tmp/` fails, add `tmp/` to `$(git rev-parse --git-path info/exclude)`. Use one document for the worktree even when it addresses several issues.
+   Write to `<root>/tmp/draft-progress-<target>.md`, where `<root>` is the current project root or worktree. The `draft-` prefix lets draft sidebars recognize the file. Create `tmp/` when missing. Keep the file local: when `git check-ignore -q tmp/` fails, add `tmp/` to `$(git rev-parse --git-path info/exclude)`. Use one document for the worktree even when it addresses several issues.
 
    Done when one target and one ignored output path are settled.
 
