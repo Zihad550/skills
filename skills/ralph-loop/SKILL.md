@@ -1,7 +1,7 @@
 ---
 name: ralph-loop
 displayName: Run and supervise OpenCode task loops
-description: Run and supervise bounded OpenCode loops for a user-defined task, including task contracts, verification, retries, progress monitoring, stall detection, and safe stopping. Use when the user asks OpenCode to keep working on a task until a stated outcome is verified. For GitHub issue queues, use ralph-loop-implement as the specialization.
+description: Run and supervise bounded OpenCode loops for a user-defined task, including task contracts, verification, retries, progress monitoring, stall detection, and safe stopping. Use when the user asks OpenCode to keep working on a task until a stated outcome is verified.
 version: 1.0.0
 tags: [automation, opencode, unattended, monitoring]
 ---
