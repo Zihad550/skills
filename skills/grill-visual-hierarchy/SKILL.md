@@ -23,17 +23,11 @@ Done when the user has chosen one plain-language glance question and the actor w
 
 ## 3. Grill the hierarchy
 
-Run the `grilling` workflow in rounds. Ask the whole current frontier and recommend an answer for every question. Cover only branches that affect this interface:
+Run the `grilling` workflow in rounds. Ask the whole current frontier and recommend an answer for every question. Cover each lens that affects this interface, and these where they apply:
 
-- priority and exception precedence
-- ordering and placement
-- typography, spacing, grouping, and density
-- semantic color and non-color cues
-- depth and clickability
-- active, completed, blocked, empty, loading, and error states
 - filtering, sorting, and persistence
+- active, blocked, and error states
 - keyboard, screen-reader, contrast, and supported viewport behavior
-- proof through user-visible tests
 
 Use concrete collisions to force precision. Ask what wins when one item is both urgent and blocked, when color is unavailable, when two rows have equal priority, and when a completed item contains an exception.
 

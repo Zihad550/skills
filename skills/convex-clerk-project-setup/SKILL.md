@@ -100,18 +100,6 @@ Order matters. The deployment has to exist before you can set an env var on it, 
 
 6. **Hard-reload**, since the client caches the failed token fetch.
 
-7. **Initialize shadcn/ui** for the Vite app:
-
-   ```
-   pnpm dlx shadcn@latest init --template vite
-   ```
-
-8. **Ask the user to add the shadcn/ui agent skill** by running:
-
-   ```
-   pnpm dlx skills add shadcn/ui
-   ```
-
 ### Naming the issuer
 
 `domain` takes the bare origin, no path and no trailing slash:
